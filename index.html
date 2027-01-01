@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-title" content="Calories">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calorie Tracker</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="28" height="28">
+        <h1>Calorie Tracker</h1>
+      </div>
+      <nav class="daynav" aria-label="Choose day">
+        <button class="icon-btn" id="prev" aria-label="Previous day">‹</button>
+        <div class="daylabel">
+          <span id="dayName">Today</span>
+          <button class="link-btn" id="goToday" hidden>Back to today</button>
+        </div>
+        <button class="icon-btn" id="next" aria-label="Next day">›</button>
+      </nav>
+    </header>
+
+    <div id="banners"></div>
+
+    <main class="grid">
+      <section class="card summary" aria-labelledby="sumTitle">
+        <h2 id="sumTitle" class="sr-only">Summary</h2>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="big" id="eaten">0</div>
+            <div class="muted">kcal eaten</div>
+          </div>
+        </div>
+        <p class="left" id="leftLine"></p>
+        <div class="goal-row">
+          <span class="muted">Daily goal</span>
+          <span id="goalView"><strong id="goalNum">2,000</strong> kcal <button class="link-btn" id="editGoal">Change</button></span>
+          <form id="goalForm" hidden>
+            <input id="goalInput" type="number" min="500" max="10000" step="50" aria-label="Daily calorie goal">
+            <button class="btn" type="submit">Save</button>
+          </form>
+        </div>
+        <dl class="macros">
+          <div><dt>Protein</dt><dd id="mProtein">0 g</dd></div>
+          <div><dt>Carbs</dt><dd id="mCarbs">0 g</dd></div>
+          <div><dt>Fat</dt><dd id="mFat">0 g</dd></div>
+        </dl>
+      </section>
+
+      <section class="card week" aria-labelledby="weekTitle">
+        <div class="card-head">
+          <h2 id="weekTitle">Last 7 days</h2>
+          <span class="muted small" id="weekAvg"></span>
+        </div>
+        <div class="chart" id="chart"></div>
+        <div class="tooltip" id="tip" role="status" hidden></div>
+        <table class="sr-only" id="weekTable"></table>
+      </section>
+
+      <section class="card entries" aria-labelledby="entriesTitle">
+        <div class="card-head">
+          <h2 id="entriesTitle">What you ate</h2>
+          <span class="muted small" id="working"></span>
+        </div>
+        <ul id="list" class="list"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="dot" id="syncDot"></span>
+      <span id="syncText">Connecting to Apple Notes…</span>
+      <button class="link-btn" id="syncNow">Check now</button>
+      <button class="link-btn" id="copyPhone" hidden>Copy phone link</button>
+      <details class="help">
+        <summary>How to log</summary>
+        <ul>
+          <li>Type what you ate in the <strong id="helpNote">Food Log</strong> note, one thing per line, e.g. <em>2 eggs and toast</em> or <em>Starbucks grande oat latte</em>.</li>
+          <li>Add a photo of your meal to the same note. Claude estimates it from the picture.</li>
+          <li>Lines go on the day you write them. To log for another day, put a date line like <em>Dec 2</em> above them.</li>
+          <li>Fix a line in the note and the estimate updates. Click any calorie number here to override it.</li>
+          <li>Wrote it and added a photo of the same meal? Claude spots that, and only counts it once.</li>
+          <li>On your phone: the <strong id="helpSummary">Calorie Summary</strong> note shows today's total, and the link at its bottom opens this page from anywhere (view-only). Keep that link private.</li>
+        </ul>
+      </details>
+    </footer>
+  </div>
+  <script src="static.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
